@@ -41,14 +41,14 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-16 sm:py-20 border-t-[3px] border-[#111111] bg-white/80"
+      className="py-16 sm:py-20 border-t-[3px] border-[#111111]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#2EE59D] brutal-border-sm brutal-shadow-sm font-mono text-xs font-bold uppercase">
             <Radio className="w-4 h-4 stroke-[2.5]" />
-            <span>05 // CONTROL TOWER</span>
+            <span>06 // CONTROL TOWER</span>
           </div>
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight"
@@ -303,12 +303,12 @@ export default function ContactSection() {
             </div>
 
             {/* Social Links Grid */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <a
                 href={PROFILE_DATA.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 bg-white brutal-btn flex items-center justify-between font-mono text-xs sm:text-sm font-bold uppercase hover:bg-[#60A5FA]"
+                className="p-4 bg-white brutal-btn flex items-center justify-between font-mono text-xs font-bold uppercase hover:bg-[#60A5FA]"
               >
                 <span>LinkedIn</span>
                 <ExternalLink className="w-4 h-4 stroke-[2.5]" />
@@ -317,9 +317,18 @@ export default function ContactSection() {
                 href={PROFILE_DATA.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 bg-white brutal-btn flex items-center justify-between font-mono text-xs sm:text-sm font-bold uppercase hover:bg-[#FF6B6B]"
+                className="p-4 bg-white brutal-btn flex items-center justify-between font-mono text-xs font-bold uppercase hover:bg-[#2EE59D]"
               >
                 <span>GitHub</span>
+                <ExternalLink className="w-4 h-4 stroke-[2.5]" />
+              </a>
+              <a
+                href={PROFILE_DATA.substack}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 bg-white brutal-btn flex items-center justify-between font-mono text-xs font-bold uppercase hover:bg-[#FF6B6B]"
+              >
+                <span>Substack</span>
                 <ExternalLink className="w-4 h-4 stroke-[2.5]" />
               </a>
             </div>

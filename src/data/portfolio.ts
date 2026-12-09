@@ -109,6 +109,7 @@ export const RUNWAY_TICKER_ITEMS = [
   "BUSINESS ANALYSIS & UAT",
   "RPA & SYSTEM AUTOMATION",
   "SQL, BI & DEEP LEARNING",
+  "WRITING ON SUBSTACK",
   "UITM CS (HONS) • SHAH ALAM",
   "AMBANK & PANASONIC ALUMNI",
 ];
@@ -126,7 +127,37 @@ export const PROFILE_DATA = {
   phone: "011-36132366",
   github: "https://github.com/AliffWafi",
   linkedin: "https://linkedin.com/in/aliffwafiuddin",
+  substack: "https://substack.com/@aliffwafi",
+  portraitUrl: "/aliff-wafiuddin.jpg",
   resumeUrl: "/Aliff_Wafiuddin_Resume.pdf",
+  writing: {
+    platform: "Substack",
+    handle: "@aliffwafi",
+    url: "https://substack.com/@aliffwafi",
+    headline: "Writing Out of My Mind on Substack",
+    description:
+      "Outside of code, UAT test scripts, and automation workflows, I love clearing my head by putting raw thoughts into words. Substack is my personal in-flight journal for essays, reflections, and ideas worth sharing.",
+    topics: [
+      {
+        code: "NOTE // 01",
+        title: "Unfiltered Reflections",
+        detail: "Honest thoughts, lessons learned, and observations straight from my mind.",
+        bg: "bg-[#FFD100]",
+      },
+      {
+        code: "NOTE // 02",
+        title: "Tech, Growth & Curiosity",
+        detail: "Perspectives from building software, navigating CS, and exploring new ideas.",
+        bg: "bg-[#60A5FA]",
+      },
+      {
+        code: "NOTE // 03",
+        title: "Personal Dispatches",
+        detail: "Long-form writing and short notes from the journey beyond the terminal.",
+        bg: "bg-[#2EE59D]",
+      },
+    ],
+  },
   introVideo: {
     youtubeId: "0-3ZJssy0Yw",
     url: "https://youtu.be/0-3ZJssy0Yw",

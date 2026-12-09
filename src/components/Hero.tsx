@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -69,21 +70,35 @@ export default function Hero({ activeDomain, onSelectDomain }: HeroProps) {
               </div>
             </div>
 
-            {/* Boarding Pass Metadata Row */}
-            <div className="px-6 sm:px-8 py-3 bg-[#FFFDF7] border-b-2 border-dashed border-[#111111] grid grid-cols-3 gap-3 font-mono text-[11px] uppercase">
-              <div>
-                <span className="block text-[#111111]/60 font-bold">PILOT</span>
-                <span className="font-bold text-xs sm:text-sm">
-                  {PROFILE_DATA.name}
-                </span>
+            {/* Boarding Pass Pilot ID + Metadata Row */}
+            <div className="px-6 sm:px-8 py-4 bg-[#FFFDF7] border-b-2 border-dashed border-[#111111] flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="relative w-16 h-20 sm:w-20 sm:h-24 shrink-0 brutal-border-sm brutal-shadow-sm overflow-hidden bg-[#111111]">
+                  <Image
+                    src={PROFILE_DATA.portraitUrl}
+                    alt={`${PROFILE_DATA.name} crew ID portrait`}
+                    fill
+                    priority
+                    sizes="80px"
+                    className="object-cover object-[50%_18%]"
+                  />
+                </div>
+                <div className="font-mono text-[11px] uppercase space-y-1">
+                  <span className="inline-block bg-[#111111] text-[#FFFDF7] px-1.5 py-0.5 text-[10px] font-bold">
+                    PILOT ID // VERIFIED
+                  </span>
+                  <span className="block font-bold text-sm sm:text-base leading-tight">
+                    {PROFILE_DATA.name}
+                  </span>
+                  <span className="block text-[#111111]/75 font-bold">
+                    CLASS: CS (HONS) • UITM
+                  </span>
+                </div>
               </div>
-              <div>
-                <span className="block text-[#111111]/60 font-bold">CLASS</span>
-                <span className="font-bold text-xs sm:text-sm">CS (HONS)</span>
-              </div>
-              <div className="text-right">
+
+              <div className="font-mono text-[11px] uppercase sm:text-right">
                 <span className="block text-[#111111]/60 font-bold">STATUS</span>
-                <span className="font-bold text-xs sm:text-sm bg-[#FFD100] px-1.5 py-0.5 border border-[#111111]">
+                <span className="inline-block font-bold text-xs sm:text-sm bg-[#FFD100] px-2 py-0.5 brutal-border-sm mt-1">
                   BOARDING
                 </span>
               </div>

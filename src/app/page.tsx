@@ -9,6 +9,7 @@ import MeetMeSection from "@/components/MeetMeSection";
 import SkillsSection from "@/components/SkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
+import WritingSection from "@/components/WritingSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -34,6 +35,7 @@ export default function PortfolioHomePage() {
           onSelectDomain={setActiveDomain}
         />
         <ExperienceSection />
+        <WritingSection />
         <ContactSection />
       </main>
       <Footer />

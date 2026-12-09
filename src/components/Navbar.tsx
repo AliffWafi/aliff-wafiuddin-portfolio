@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Logbook", href: "#experience" },
+  { label: "Writing", href: "#writing" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -91,7 +92,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="px-3 py-2.5 bg-white brutal-btn-sm font-mono text-xs font-bold uppercase text-center hover:bg-[#FFD100]"
+                className="px-3 py-2.5 bg-white brutal-btn-sm font-mono text-xs font-bold uppercase text-center hover:bg-[#FFD100] last:col-span-2"
               >
                 {link.label}
               </a>
