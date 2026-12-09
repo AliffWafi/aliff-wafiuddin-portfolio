@@ -6,7 +6,8 @@ import {
   Cpu,
   ExternalLink,
   GitBranch,
-  Sparkles,
+  Plane,
+  PlaneLanding,
   Target,
   X,
 } from "lucide-react";
@@ -34,7 +35,7 @@ export default function CaseStudyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#111111]/75 backdrop-blur-[2px] overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#111111]/75 backdrop-blur-xs overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
@@ -50,11 +51,12 @@ export default function CaseStudyModal({
         >
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs font-bold uppercase px-2.5 py-1 bg-[#111111] text-[#FFFDF7]">
-                {project.domainLabel}
+              <span className="font-mono text-xs font-bold uppercase px-2.5 py-1 bg-[#111111] text-[#FFFDF7] inline-flex items-center gap-1.5">
+                <Plane className="w-3.5 h-3.5 text-[#FFD100]" />
+                <span>DEBRIEF // {project.flightLogCode}</span>
               </span>
               <span className="font-mono text-xs font-bold uppercase px-2.5 py-1 bg-white brutal-border-sm">
-                {project.role} • {project.year}
+                {project.domainLabel} • {project.year}
               </span>
             </div>
             <h3
@@ -93,11 +95,10 @@ export default function CaseStudyModal({
             ))}
           </div>
 
-          {/* Challenge & Solution Grid */}
+          {/* Challenge & Outcomes Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* The Challenge */}
             <div className="p-5 bg-white brutal-border-sm brutal-shadow-sm space-y-3">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase bg-[#FF6B6B] px-2.5 py-1 border border-[#111111]">
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase bg-[#FF6B6B] px-2.5 py-1 brutal-border-sm">
                 <Target className="w-4 h-4 stroke-[2.5]" />
                 <span>Problem &amp; Business Need</span>
               </div>
@@ -106,11 +107,10 @@ export default function CaseStudyModal({
               </p>
             </div>
 
-            {/* Outcomes */}
             <div className="p-5 bg-white brutal-border-sm brutal-shadow-sm space-y-3">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase bg-[#2EE59D] px-2.5 py-1 border border-[#111111]">
-                <Sparkles className="w-4 h-4 stroke-[2.5]" />
-                <span>Measurable Outcomes</span>
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase bg-[#2EE59D] px-2.5 py-1 brutal-border-sm">
+                <PlaneLanding className="w-4 h-4 stroke-[2.5]" />
+                <span>Touchdown &amp; Outcomes</span>
               </div>
               <ul className="space-y-2">
                 {project.outcomes.map((outcome, index) => (
@@ -132,7 +132,7 @@ export default function CaseStudyModal({
               className="text-lg font-bold uppercase"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              What I Built &amp; Executed
+              Flight Plan — What I Built &amp; Executed
             </h4>
             <ul className="space-y-2.5">
               {project.solution.map((step, index) => (
@@ -140,7 +140,7 @@ export default function CaseStudyModal({
                   key={index}
                   className="flex items-start gap-3 text-sm sm:text-base font-medium text-[#111111]/90"
                 >
-                  <span className="font-mono text-xs font-bold px-2 py-0.5 bg-[#FFD100] border border-[#111111] shrink-0 mt-0.5">
+                  <span className="font-mono text-xs font-bold px-2 py-0.5 bg-[#FFD100] brutal-border-sm shrink-0 mt-0.5">
                     0{index + 1}
                   </span>
                   <span>{step}</span>
@@ -153,7 +153,7 @@ export default function CaseStudyModal({
           <div className="p-4 bg-[#111111] text-[#FFFDF7] brutal-border-sm space-y-2">
             <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-[#2EE59D]">
               <Cpu className="w-4 h-4" />
-              <span>Architecture &amp; Workflow Pipeline</span>
+              <span>System Architecture &amp; Flight Path</span>
             </div>
             <p className="font-mono text-xs sm:text-sm leading-relaxed">
               {project.architectureNotes}
@@ -163,7 +163,7 @@ export default function CaseStudyModal({
           {/* Tech Stack */}
           <div className="space-y-2">
             <span className="font-mono text-xs font-bold uppercase">
-              Technologies &amp; Tools Used:
+              Technologies &amp; Instruments Used:
             </span>
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
@@ -186,9 +186,9 @@ export default function CaseStudyModal({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 bg-[#FFD100] font-mono text-xs font-bold uppercase brutal-btn inline-flex items-center gap-2"
+                className="px-4 py-2.5 bg-[#2EE59D] font-mono text-xs font-bold uppercase brutal-btn inline-flex items-center gap-2 hover:bg-[#FFD100]"
               >
-                <span>Live Demo / Preview</span>
+                <span>Open Live Site</span>
                 <ExternalLink className="w-4 h-4 stroke-[2.5]" />
               </a>
             )}
@@ -197,10 +197,10 @@ export default function CaseStudyModal({
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 bg-[#FFFDF7] font-mono text-xs font-bold uppercase brutal-btn inline-flex items-center gap-2"
+                className="px-4 py-2.5 bg-[#FFFDF7] font-mono text-xs font-bold uppercase brutal-btn inline-flex items-center gap-2 hover:bg-[#FFD100]"
               >
                 <GitBranch className="w-4 h-4 stroke-[2.5]" />
-                <span>Source / Architecture Repo</span>
+                <span>GitHub Profile</span>
               </a>
             )}
           </div>
@@ -210,7 +210,7 @@ export default function CaseStudyModal({
             onClick={onClose}
             className="px-5 py-2.5 bg-[#111111] text-[#FFFDF7] font-mono text-xs font-bold uppercase brutal-btn hover:bg-[#FF6B6B] hover:text-[#111111]"
           >
-            Close Case Study [ESC]
+            Close Debrief [ESC]
           </button>
         </div>
       </div>

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ITDomainId } from "@/data/portfolio";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import RunwayTicker from "@/components/RunwayTicker";
 import MeetMeSection from "@/components/MeetMeSection";
 import SkillsSection from "@/components/SkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
@@ -22,6 +23,7 @@ export default function PortfolioHomePage() {
           activeDomain={activeDomain}
           onSelectDomain={setActiveDomain}
         />
+        <RunwayTicker />
         <MeetMeSection />
         <SkillsSection
           activeDomain={activeDomain}

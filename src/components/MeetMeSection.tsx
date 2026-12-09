@@ -1,5 +1,11 @@
 import React from "react";
-import { ExternalLink, PlayCircle, Video } from "lucide-react";
+import {
+  CheckSquare,
+  ExternalLink,
+  PlaneTakeoff,
+  PlayCircle,
+  Video,
+} from "lucide-react";
 import { PROFILE_DATA } from "@/data/portfolio";
 
 export default function MeetMeSection() {
@@ -8,20 +14,20 @@ export default function MeetMeSection() {
   return (
     <section
       id="meet-me"
-      className="py-16 sm:py-20 border-t-[3px] border-[#111111] bg-[#FFFDF7]"
+      className="py-16 sm:py-20 bg-white/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Section Header */}
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C084FC] brutal-border-sm font-mono text-xs font-bold uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C084FC] brutal-border-sm brutal-shadow-sm font-mono text-xs font-bold uppercase">
             <Video className="w-4 h-4 stroke-[2.5]" />
-            <span>00 // MEET ME</span>
+            <span>01 // PRE-FLIGHT BRIEFING</span>
           </div>
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Video Introduction
+            Meet the Pilot — Video Introduction
           </h2>
           <p className="text-base text-[#111111]/80 max-w-2xl font-medium">
             {introVideo.description}
@@ -37,8 +43,9 @@ export default function MeetMeSection() {
                 <span className="w-3 h-3 bg-[#FFD100] border border-[#FFFDF7]" />
                 <span className="w-3 h-3 bg-[#2EE59D] border border-[#FFFDF7]" />
               </div>
-              <span className="font-mono text-xs font-bold uppercase truncate">
-                intro_video.mp4 // YOUTUBE
+              <span className="font-mono text-xs font-bold uppercase truncate flex items-center gap-2">
+                <PlaneTakeoff className="w-3.5 h-3.5 text-[#FFD100]" />
+                <span>IN-FLIGHT BRIEFING // YOUTUBE</span>
               </span>
             </div>
             <div className="relative w-full aspect-video bg-[#111111]">
@@ -56,20 +63,29 @@ export default function MeetMeSection() {
 
           {/* Side Info Card */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="p-6 bg-[#FFD100] brutal-border brutal-shadow space-y-3">
-              <span className="font-mono text-xs font-bold uppercase bg-[#111111] text-[#FFFDF7] px-2 py-0.5">
-                WHY WATCH?
+            <div className="p-6 bg-[#FFD100] brutal-border brutal-shadow space-y-4">
+              <span className="font-mono text-xs font-bold uppercase bg-[#111111] text-[#FFFDF7] px-2 py-0.5 inline-block">
+                FLIGHT CREW INTRO
               </span>
               <h3
-                className="text-xl font-bold uppercase"
+                className="text-xl font-bold uppercase leading-snug"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Get to Know the Person Behind the Resume
               </h3>
-              <ul className="space-y-1.5 text-sm font-bold">
-                <li>• My background &amp; CS journey at UiTM</li>
-                <li>• Industry experience at AmBank &amp; Panasonic</li>
-                <li>• How I communicate &amp; approach problems</li>
+              <ul className="space-y-2.5 text-sm font-bold">
+                <li className="flex items-start gap-2">
+                  <CheckSquare className="w-4 h-4 stroke-[2.5] shrink-0 mt-0.5" />
+                  <span>My background &amp; CS journey at UiTM</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckSquare className="w-4 h-4 stroke-[2.5] shrink-0 mt-0.5" />
+                  <span>Industry experience at AmBank &amp; Panasonic</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckSquare className="w-4 h-4 stroke-[2.5] shrink-0 mt-0.5" />
+                  <span>How I communicate &amp; approach problems</span>
+                </li>
               </ul>
             </div>
 

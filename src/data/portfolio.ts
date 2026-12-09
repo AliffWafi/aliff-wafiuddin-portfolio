@@ -4,6 +4,7 @@ export interface DomainCategory {
   id: ITDomainId;
   label: string;
   shortLabel: string;
+  flightCode: string;
   colorClass: string;
   badgeBg: string;
   description: string;
@@ -13,6 +14,8 @@ export interface SkillGroup {
   id: string;
   title: string;
   domain: Exclude<ITDomainId, "all">;
+  domainShortLabel: string;
+  instrumentCode: string;
   accentBg: string;
   description: string;
   skills: {
@@ -24,6 +27,7 @@ export interface SkillGroup {
 
 export interface ProjectCaseStudy {
   id: string;
+  flightLogCode: string;
   title: string;
   subtitle: string;
   domain: Exclude<ITDomainId, "all">;
@@ -38,6 +42,7 @@ export interface ProjectCaseStudy {
   solution: string[];
   outcomes: string[];
   architectureNotes: string;
+  featuredFlagship?: boolean;
   liveUrl?: string;
   repoUrl?: string;
 }
@@ -60,15 +65,17 @@ export const DOMAIN_CATEGORIES: DomainCategory[] = [
     id: "all",
     label: "All IT Domains",
     shortLabel: "All Tracks",
+    flightCode: "ALL",
     colorClass: "bg-[#FFD100]",
     badgeBg: "bg-[#FFD100]",
     description:
-      "Full-spectrum view across Full-Stack & Mobile Development, Business Analysis & QA Testing, and Systems Automation & Data.",
+      "Full-spectrum view across Software & Mobile Development, Business Analysis & Automation, and Databases, Data & AI.",
   },
   {
     id: "software",
     label: "Software, Web & Mobile Dev",
     shortLabel: "Software & Mobile",
+    flightCode: "DEV",
     colorClass: "bg-[#60A5FA]",
     badgeBg: "bg-[#60A5FA]",
     description:
@@ -77,7 +84,8 @@ export const DOMAIN_CATEGORIES: DomainCategory[] = [
   {
     id: "cloud-ops",
     label: "Business Analysis, QA & Automation",
-    shortLabel: "BA, QA & Automation",
+    shortLabel: "BA, QA & RPA",
+    flightCode: "OPS",
     colorClass: "bg-[#FF6B6B]",
     badgeBg: "bg-[#FF6B6B]",
     description:
@@ -87,6 +95,7 @@ export const DOMAIN_CATEGORIES: DomainCategory[] = [
     id: "data-systems",
     label: "Databases, Data Analytics & AI",
     shortLabel: "Data, SQL & AI",
+    flightCode: "DAT",
     colorClass: "bg-[#2EE59D]",
     badgeBg: "bg-[#2EE59D]",
     description:
@@ -94,13 +103,25 @@ export const DOMAIN_CATEGORIES: DomainCategory[] = [
   },
 ];
 
+export const RUNWAY_TICKER_ITEMS = [
+  "CLEARED FOR TAKEOFF",
+  "FULL-STACK & ANDROID DEV",
+  "BUSINESS ANALYSIS & UAT",
+  "RPA & SYSTEM AUTOMATION",
+  "SQL, BI & DEEP LEARNING",
+  "UITM CS (HONS) • SHAH ALAM",
+  "AMBANK & PANASONIC ALUMNI",
+];
+
 export const PROFILE_DATA = {
   name: "Aliff Wafiuddin",
-  handle: "ALIFF.WAFI // CS_PORTFOLIO",
+  callsign: "FLT AW-26",
+  airportCode: "SZB / KUL",
+  handle: "ALIFF.WAFI // FLT AW-26",
   tagline: "Computer Science (Hons) Graduate • Software Dev • Business Analysis • Automation",
-  headline: "BRIDGING SOFTWARE ENGINEERING, BUSINESS ANALYSIS & SYSTEM AUTOMATION.",
-  statusBadge: "AVAILABLE FOR IT & CS ROLES • DEV / BA / QA / AUTOMATION / DATA",
-  location: "Shah Alam, Selangor, Malaysia",
+  headline: "BRIDGING SOFTWARE DEV, BUSINESS ANALYSIS & AUTOMATION.",
+  statusBadge: "CLEARED FOR TAKEOFF • OPEN FOR IT & CS ROLES",
+  location: "Shah Alam, Selangor, MY (SZB)",
   email: "aliffwafi555@gmail.com",
   phone: "011-36132366",
   github: "https://github.com/AliffWafi",
@@ -109,32 +130,36 @@ export const PROFILE_DATA = {
   introVideo: {
     youtubeId: "0-3ZJssy0Yw",
     url: "https://youtu.be/0-3ZJssy0Yw",
-    title: "Meet Aliff Wafiuddin: Video Introduction",
+    title: "Meet Aliff Wafiuddin: Pre-Flight Video Introduction",
     description:
-      "A short video introduction. Hear about my background, my Computer Science journey at UiTM, my industry experience at AmBank Group and Panasonic, and what I bring to an IT team.",
+      "A quick pre-flight briefing—hear about my Computer Science journey at UiTM, industry experience at AmBank Group and Panasonic, and how I help teams ship reliable technology.",
   },
   bioParagraphs: [
     "Computer Science (Honours) graduate from Universiti Teknologi MARA (UiTM) Shah Alam with hands-on industry experience at AmBank Group (Business Analyst Intern) and Panasonic Industrial Device Malaysia (System Automation Intern).",
-    "I possess a strong foundation across full-stack & mobile development, enterprise User Acceptance Testing (UAT), robotic process automation (Power Automate Desktop, UiPath, VBA), and SQL database management—ready to contribute to high-impact technology solutions in a collaborative environment.",
+    "I possess a strong foundation across full-stack & mobile development, enterprise User Acceptance Testing (UAT), robotic process automation (Power Automate Desktop, UiPath, VBA), and SQL database management—ready to help your engineering or IT team hit cruising altitude.",
   ],
   quickStats: [
     {
       value: "3.68 / 3.42",
-      label: "CGPA (Diploma CS / Bachelor CS Hons @ UiTM)",
+      code: "ALT // GPA",
+      label: "Diploma CS & Bachelor CS (Hons) @ UiTM",
       bg: "bg-[#FFD100]",
     },
     {
       value: "2x INTERN",
+      code: "LOG // EXP",
       label: "AmBank Group (BA) & Panasonic (Automation)",
       bg: "bg-[#2EE59D]",
     },
     {
       value: "5+ APPS",
+      code: "FLT // DEV",
       label: "Full-Stack Web, Java EE, Android & CNN AI",
       bg: "bg-[#60A5FA]",
     },
     {
       value: "3 TRACKS",
+      code: "NAV // OPS",
       label: "Software Dev • BA & QA • Data & RPA",
       bg: "bg-[#FF6B6B]",
     },
@@ -144,6 +169,7 @@ export const PROFILE_DATA = {
       domain: "software" as const,
       title: "Software / Web / Mobile Developer",
       badge: "FULL-STACK & ANDROID",
+      gate: "GATE 01",
       bg: "bg-[#60A5FA]",
       points: [
         "Next.js, React, FastAPI, TypeScript/JavaScript, and Java EE (MVC) web systems",
@@ -153,8 +179,9 @@ export const PROFILE_DATA = {
     },
     {
       domain: "cloud-ops" as const,
-      title: "Business Analyst / QA / Automation Engineer",
+      title: "Business Analyst / QA / Automation",
       badge: "UAT, BA & RPA",
+      gate: "GATE 02",
       bg: "bg-[#FF6B6B]",
       points: [
         "Enterprise banking UAT, functional, regression, and business-rule testing at AmBank Group",
@@ -166,6 +193,7 @@ export const PROFILE_DATA = {
       domain: "data-systems" as const,
       title: "Data / Database / AI Engineer",
       badge: "SQL, BI & DEEP LEARNING",
+      gate: "GATE 03",
       bg: "bg-[#2EE59D]",
       points: [
         "Production SQL querying, PostgreSQL, Oracle Database, MongoDB, SQLite, and SSIS",
@@ -181,6 +209,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "sg-software",
     title: "Languages, Web & Mobile Development",
     domain: "software",
+    domainShortLabel: "Software & Mobile",
+    instrumentCode: "SYS // 01",
     accentBg: "bg-[#60A5FA]",
     description:
       "Full-stack web frameworks, backend APIs, object-oriented programming, and native Android development.",
@@ -198,8 +228,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: "sg-cloud-ops",
-    title: "Business Analysis, QA Testing & Automation",
+    title: "Business Analysis, QA & Automation",
     domain: "cloud-ops",
+    domainShortLabel: "BA, QA & RPA",
+    instrumentCode: "SYS // 02",
     accentBg: "bg-[#FF6B6B]",
     description:
       "Enterprise requirement validation, software quality assurance, RPA workflows, and cloud deployment tooling.",
@@ -218,6 +250,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "sg-data-systems",
     title: "Databases, Cloud Storage, BI & AI",
     domain: "data-systems",
+    domainShortLabel: "Data, SQL & AI",
+    instrumentCode: "SYS // 03",
     accentBg: "bg-[#2EE59D]",
     description:
       "Relational database engineering, cloud backend-as-a-service, business intelligence, and deep learning.",
@@ -237,13 +271,15 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: "proj-runway",
+    flightLogCode: "FLT-01",
     title: "Runway — Full-Stack Job Application Tracking System",
     subtitle: "Aviation-Inspired Career Pipeline Web App with JWT Auth & Activity Timeline",
     domain: "software",
-    domainLabel: "Software & Web Dev",
+    domainLabel: "Software & Mobile",
     accentBg: "bg-[#60A5FA]",
     year: "2025–2026",
     role: "Full-Stack Developer",
+    featuredFlagship: true,
     summary:
       "Designed and deployed a full-stack web application using Next.js, FastAPI, PostgreSQL, and Supabase—featuring JWT authentication, an aviation-inspired workflow, and a live activity timeline deployed on Vercel and Render.",
     metrics: [
@@ -282,10 +318,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "proj-readyrescue",
+    flightLogCode: "FLT-02",
     title: "ReadyRescue Web System",
     subtitle: "Enterprise-Style Java EE MVC Web Application with Oracle Database Integration",
     domain: "software",
-    domainLabel: "Software & Web Dev",
+    domainLabel: "Software & Mobile",
     accentBg: "bg-[#FFD100]",
     year: "2024–2025",
     role: "Java Web Developer",
@@ -321,10 +358,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "proj-book-exchange",
+    flightLogCode: "FLT-03",
     title: "Book Exchange Mobile Application",
     subtitle: "Modern Android App Built with Kotlin, Jetpack Compose & Firebase Cloud Services",
     domain: "software",
-    domainLabel: "Mobile & Cloud Dev",
+    domainLabel: "Software & Mobile",
     accentBg: "bg-[#FF6B6B]",
     year: "2025",
     role: "Android Mobile Developer",
@@ -360,6 +398,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "proj-vehicle-cnn",
+    flightLogCode: "FLT-04",
     title: "Vehicle Image Recognition System (CNN)",
     subtitle: "Deep Learning Computer Vision Classifier with TensorFlow, Keras & Matplotlib",
     domain: "data-systems",
@@ -399,10 +438,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "proj-birthday-friends",
+    flightLogCode: "FLT-05",
     title: "BirthdayFriends Android App",
     subtitle: "Local-First Android Application with Java, XML Layouts & SQLite Storage",
     domain: "data-systems",
-    domainLabel: "Mobile & Local DB",
+    domainLabel: "Data, SQL & AI",
     accentBg: "bg-[#C084FC]",
     year: "2023–2024",
     role: "Android Developer",
@@ -430,10 +470,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "proj-rpa-uat-highlight",
+    flightLogCode: "FLT-06",
     title: "Enterprise RPA Migration & Banking UAT Initiatives",
     subtitle: "Industry Highlights from AmBank Group & Panasonic Industrial Device Malaysia",
     domain: "cloud-ops",
-    domainLabel: "BA, QA & Automation",
+    domainLabel: "BA, QA & RPA",
     accentBg: "bg-[#FF6B6B]",
     year: "2023–2026",
     role: "BA & System Automation Intern",

@@ -6,6 +6,8 @@ import {
   Briefcase,
   CheckSquare,
   GraduationCap,
+  Navigation,
+  Plane,
 } from "lucide-react";
 import { TIMELINE_ITEMS } from "@/data/portfolio";
 
@@ -18,14 +20,14 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="py-16 sm:py-20 border-t-[3px] border-[#111111] bg-white/75"
+      className="py-16 sm:py-20 border-t-[3px] border-[#111111]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FF6B6B] brutal-border-sm font-mono text-xs font-bold uppercase">
-            <Briefcase className="w-4 h-4 stroke-[2.5]" />
-            <span>03 // TRACK RECORD &amp; CREDENTIALS</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FF6B6B] brutal-border-sm brutal-shadow-sm font-mono text-xs font-bold uppercase">
+            <Navigation className="w-4 h-4 stroke-[2.5]" />
+            <span>04 // FLIGHT LOGBOOK</span>
           </div>
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight"
@@ -34,9 +36,10 @@ export default function ExperienceSection() {
             Work Experience &amp; Education
           </h2>
           <p className="text-base text-[#111111]/80 max-w-2xl font-medium">
-            A progressive career path spanning hands-on IT support, enterprise
-            system administration, data operations, and full-stack software
-            engineering.
+            A hands-on trajectory spanning enterprise{" "}
+            <strong>Business Analysis &amp; UAT</strong> at AmBank Group,{" "}
+            <strong>System Automation &amp; RPA</strong> at Panasonic, and{" "}
+            <strong>Computer Science (Honours)</strong> at UiTM.
           </p>
         </div>
 
@@ -45,24 +48,26 @@ export default function ExperienceSection() {
           {/* Left 7 Columns: Work Experience */}
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#111111] text-[#FFFDF7] font-mono text-xs sm:text-sm font-bold uppercase brutal-shadow-sm">
-              <Briefcase className="w-4 h-4" />
-              <span>Professional IT Experience</span>
+              <Briefcase className="w-4 h-4 text-[#FFD100]" />
+              <span>Industry Flight Hours</span>
             </div>
 
-            <div className="relative pl-6 sm:pl-8 border-l-[4px] border-[#111111] space-y-8">
+            <div className="relative pl-6 sm:pl-9 border-l-[4px] border-dashed border-[#111111] space-y-8">
               {workItems.map((item) => (
                 <div
                   key={item.id}
                   className="relative brutal-card p-6 bg-white space-y-4"
                 >
-                  {/* Timeline Square Node */}
+                  {/* Waypoint Node */}
                   <span
-                    className={`hidden sm:block absolute -left-[46px] top-6 w-5 h-5 ${item.accentBg} brutal-border-sm`}
-                  />
+                    className={`hidden sm:flex items-center justify-center absolute -left-[52px] top-6 w-7 h-7 ${item.accentBg} brutal-border-sm`}
+                  >
+                    <Plane className="w-3.5 h-3.5 stroke-[2.5]" />
+                  </span>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111111] pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#111111] pb-3">
                     <span
-                      className={`font-mono text-xs font-bold uppercase px-2.5 py-1 ${item.accentBg} border-2 border-[#111111]`}
+                      className={`font-mono text-xs font-bold uppercase px-2.5 py-1 ${item.accentBg} brutal-border-sm`}
                     >
                       {item.period}
                     </span>
@@ -107,11 +112,11 @@ export default function ExperienceSection() {
             </div>
           </div>
 
-          {/* Right 5 Columns: Education & Certifications */}
+          {/* Right 5 Columns: Education & Community Service */}
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#111111] text-[#FFFDF7] font-mono text-xs sm:text-sm font-bold uppercase brutal-shadow-sm">
-              <GraduationCap className="w-4 h-4" />
-              <span>Education &amp; Community Service</span>
+              <GraduationCap className="w-4 h-4 text-[#2EE59D]" />
+              <span>Flight School &amp; Community</span>
             </div>
 
             <div className="space-y-6">
@@ -179,21 +184,39 @@ export default function ExperienceSection() {
                 </div>
               ))}
 
-              {/* Core Work Ethic / Soft Skills Box */}
+              {/* Core Work Ethic / Flight Checklist Box */}
               <div className="p-6 bg-[#2EE59D] brutal-border brutal-shadow space-y-3">
-                <span className="font-mono text-xs font-bold uppercase bg-[#111111] text-[#FFFDF7] px-2 py-0.5">
-                  OPERATIONAL MINDSET
+                <span className="font-mono text-xs font-bold uppercase bg-[#111111] text-[#FFFDF7] px-2 py-0.5 inline-block">
+                  CO-PILOT CHECKLIST
                 </span>
                 <h3
                   className="text-xl font-bold uppercase"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  Why Teams Enjoy Working With Me
+                  Why Teams Enjoy Flying With Me
                 </h3>
-                <ul className="space-y-1.5 text-sm font-bold">
-                  <li>• Translates complex technical issues into plain business language</li>
-                  <li>• Documents every system, SOP, and deployment so nothing is a black box</li>
-                  <li>• Calm under pressure during production incidents &amp; tight deadlines</li>
+                <ul className="space-y-2 text-sm font-bold">
+                  <li className="flex items-start gap-2">
+                    <CheckSquare className="w-4 h-4 stroke-[2.5] shrink-0 mt-0.5" />
+                    <span>
+                      Translates technical specs into clear business language
+                      across users, engineers &amp; vendors
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckSquare className="w-4 h-4 stroke-[2.5] shrink-0 mt-0.5" />
+                    <span>
+                      Documents every test case, workflow &amp; system handoff
+                      so nothing is a black box
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckSquare className="w-4 h-4 stroke-[2.5] shrink-0 mt-0.5" />
+                    <span>
+                      Steady under turbulence during production releases, UAT
+                      crunches &amp; live server fixes
+                    </span>
+                  </li>
                 </ul>
               </div>
             </div>

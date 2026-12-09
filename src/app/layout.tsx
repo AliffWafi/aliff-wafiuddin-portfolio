@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aliff Wafiuddin // Portfolio — Software Dev • Business Analysis • Automation",
+  title: "Aliff Wafiuddin // IT & CS Portfolio — Cleared for Takeoff",
   description:
-    "Neo-Brutalist IT & Computer Science portfolio of Aliff Wafiuddin (UiTM CS Hons), featuring experience at AmBank Group & Panasonic, plus full-stack, mobile, and AI projects.",
+    "Neo-Brutalist IT & Computer Science portfolio of Aliff Wafiuddin (UiTM CS Hons), featuring experience at AmBank Group & Panasonic, plus full-stack, mobile, automation, and AI projects.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
