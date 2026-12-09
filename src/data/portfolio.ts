@@ -106,6 +106,13 @@ export const PROFILE_DATA = {
   github: "https://github.com/AliffWafi",
   linkedin: "https://linkedin.com/in/aliffwafiuddin",
   resumeUrl: "/Aliff_Wafiuddin_Resume.pdf",
+  introVideo: {
+    youtubeId: "0-3ZJssy0Yw",
+    url: "https://youtu.be/0-3ZJssy0Yw",
+    title: "Meet Aliff Wafiuddin: Video Introduction",
+    description:
+      "A short video introduction. Hear about my background, my Computer Science journey at UiTM, my industry experience at AmBank Group and Panasonic, and what I bring to an IT team.",
+  },
   bioParagraphs: [
     "Computer Science (Honours) graduate from Universiti Teknologi MARA (UiTM) Shah Alam with hands-on industry experience at AmBank Group (Business Analyst Intern) and Panasonic Industrial Device Malaysia (System Automation Intern).",
     "I possess a strong foundation across full-stack & mobile development, enterprise User Acceptance Testing (UAT), robotic process automation (Power Automate Desktop, UiPath, VBA), and SQL database management—ready to contribute to high-impact technology solutions in a collaborative environment.",
